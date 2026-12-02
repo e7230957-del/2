@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="O'yinlar Olami — 3D kutubxona, aqlli qidiruv va shaxsiy panel. Eng so'nggi kompyuter o'yinlarini toping va yuklab oling.">
+  <title>O'yinlar Olami — 3D o'yin kutubxonasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="O'yinlar Olami bosh sahifa">
+        <span class="logo-mark">◈</span>
+        <span>O'yinlar <span class="logo-accent">Olami</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a href="#games">O'yinlar</a>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#how">Qanday ishlaydi?</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="O'yin qidirish..." autocomplete="off">
+        </label>
+        <div id="authArea" class="auth-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy" data-reveal>
+        <span class="badge"><span class="pulse"></span> 24 ta haqiqiy o'yin · 2026 kolleksiyasi</span>
+        <h1>O'yin olamini <span class="gradient-text">3D</span> tarzda kashf eting.</h1>
+        <p>GTA, Red Dead Redemption, Cyberpunk 2077 va boshqa afsonaviy o'yinlar. Muqovalar, tavsiflar va shaxsiy tavsiyalar — bitta neon kutubxonada.</p>
+        <div class="hero-buttons">
+          <a href="#games" class="btn btn-primary">O'yinlarni ko'rish <span>→</span></a>
+          <a href="#how" class="btn btn-ghost">Qanday ishlaydi?</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24+</strong><span>haqiqiy o'yin</span></div>
+          <div><strong>4.6★</strong><span>o'rtacha baho</span></div>
+          <div><strong>24/7</strong><span>yuklab olish</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="stage-inner" id="heroStage">
+          <div class="stage-halo"></div>
+          <div class="stage-ring"></div>
+          <div class="stage-orbit"><span></span><span></span><span></span></div>
+
+          <div class="stack-slot slot-1">
+            <div class="stack-card">
+              <span class="stack-tag">KLASSIKA</span>
+              <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900_2x.jpg" alt="" loading="eager" onerror="this.remove()">
+              <span class="stack-label"><b>Red Dead 2</b><small>Western · 4.9★</small></span>
+            </div>
+          </div>
+
+          <div class="stack-slot slot-2">
+            <div class="stack-card">
+              <span class="stack-tag">YANGI</span>
+              <img src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?imwidth=1280" alt="" loading="eager" onerror="this.remove()">
+              <span class="stack-label"><b>GTA VI</b><small>Action · 2026</small></span>
+            </div>
+          </div>
+
+          <div class="stack-slot slot-3">
+            <div class="stack-card">
+              <span class="stack-tag">TOP</span>
+              <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900_2x.jpg" alt="" loading="eager" onerror="this.remove()">
+              <span class="stack-label"><b>Cyberpunk 2077</b><small>RPG · 4.8★</small></span>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-count">🎮 24+ o'yin</div>
+          <div class="floating-chip chip-speed">⚡ Yuqori tezlik</div>
+          <div class="floating-chip chip-safe">✓ Xavfsiz fayllar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="logo-strip" aria-hidden="true">
+    <div class="marquee">
+      <span>GTA VI <i>◆</i></span><span>Red Dead 2 <i>◆</i></span><span>Cyberpunk 2077 <i>◆</i></span>
+      <span>Watch Dogs 2 <i>◆</i></span><span>Ghost of Tsushima <i>◆</i></span><span>Far Cry 5 <i>◆</i></span>
+      <span>Mafia <i>◆</i></span><span>L.A. Noire <i>◆</i></span><span>Assassin's Creed <i>◆</i></span>
+      <span>Days Gone <i>◆</i></span><span>Max Payne 3 <i>◆</i></span><span>Yakuza 0 <i>◆</i></span>
+      <span>GTA VI <i>◆</i></span><span>Red Dead 2 <i>◆</i></span><span>Cyberpunk 2077 <i>◆</i></span>
+      <span>Watch Dogs 2 <i>◆</i></span><span>Ghost of Tsushima <i>◆</i></span><span>Far Cry 5 <i>◆</i></span>
+      <span>Mafia <i>◆</i></span><span>L.A. Noire <i>◆</i></span><span>Assassin's Creed <i>◆</i></span>
+      <span>Days Gone <i>◆</i></span><span>Max Payne 3 <i>◆</i></span><span>Yakuza 0 <i>◆</i></span>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Nima uchun biz?</span>
+          <h2>O'yin izlashning yangi usuli</h2>
+        </div>
+        <p>Kutubxona, qidiruv va shaxsiy panel — barchasi bitta silliq, tez va zamonaviy tizimda.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-tilt data-reveal style="--d:0ms">
+          <div class="feature-icon">🎮</div>
+          <h3>3D kutubxona</h3>
+          <p>Har bir karta sichqonchaga ergashib egiladi, yorug'lik porlashi va chuqurlik effekti bilan jonlanadi.</p>
+          <a href="#games" class="feature-link">Kutubxonani ko'rish <span>→</span></a>
+        </article>
+
+        <article class="feature-card" data-tilt data-reveal style="--d:90ms">
+          <div class="feature-icon">🔎</div>
+          <h3>Aqlli qidiruv</h3>
+          <p>Janr, baho, yil va hajm bo'yicha filtrlang. Kerakli o'yin bir necha soniyada topiladi.</p>
+          <a href="#games" class="feature-link">Qidirishni boshlash <span>→</span></a>
+        </article>
+
+        <article class="feature-card" data-tilt data-reveal style="--d:180ms">
+          <div class="feature-icon">👤</div>
+          <h3>Shaxsiy panel</h3>
+          <p>Sevimlilar, yuklab olishlar tarixi va sizga mos tavsiyalar — o'z uyingizdek qulay dashboard.</p>
+          <a href="auth.html" class="feature-link">Hisob yaratish <span>→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section categories-section" id="categories">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Kategoriyalar</span>
+          <h2>Didga qarab tanlang</h2>
+        </div>
+        <p>O'zingiz yoqtirgan janrni tanlab, o'yinlarni tezda toping.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== GAMES ===== -->
+  <section class="section games-section" id="games">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Kutubxona</span>
+          <h2>Barcha o'yinlar</h2>
+        </div>
+        <div class="toolbar">
+          <label class="sort-box">
+            <span>Saralash:</span>
+            <select id="sortSelect" aria-label="O'yinlarni saralash">
+              <option value="popular">Eng mashhur</option>
+              <option value="rating">Eng yuqori baho</option>
+              <option value="new">Yangilari birinchi</option>
+              <option value="size">Eng kichik hajm</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-row" id="filterRow" role="group" aria-label="Janr bo'yicha filtr"></div>
+      <p class="result-line" id="resultLine"></p>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🔍</div>
+        <h3>Hech narsa topilmadi</h3>
+        <p>Boshqa so'z bilan qidirib ko'ring yoki filtrni o'zgartiring.</p>
+        <button class="btn btn-ghost" id="resetBtn">Filtrlarni tiklash</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Oddiy va tez</span>
+          <h2>3 qadamda o'ynashni boshlang</h2>
+        </div>
+        <p>Ro'yxatdan o'ting, o'yinni tanlang va bir zumda yuklab oling.</p>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="steps-grid">
+          <div class="step-card" data-tilt data-reveal style="--d:0ms">
+            <span class="step-icon">🔎</span>
+            <span class="step-num">01</span>
+            <h3>Topish</h3>
+            <p>Kutubxonadan yoki aqlli qidiruv orqali kerakli o'yinni tanlang.</p>
+          </div>
+          <div class="step-card" data-tilt data-reveal style="--d:110ms">
+            <span class="step-icon">⬇️</span>
+            <span class="step-num">02</span>
+            <h3>Yuklash</h3>
+            <p>"Yuklab olish" tugmasini bosing va fayl tayyor bo'lishini kuting.</p>
+          </div>
+          <div class="step-card" data-tilt data-reveal style="--d:220ms">
+            <span class="step-icon">🎯</span>
+            <span class="step-num">03</span>
+            <h3>O'ynash</h3>
+            <p>Faylni oching, ko'rsatmalarga amal qiling va zavqlaning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner" data-reveal>
+        <div>
+          <span class="eyebrow">Yangiliklar</span>
+          <h2>Yangi o'yinlardan xabardor bo'ling</h2>
+          <p>Haftalik tanlovimiz va yangi relizlarni email orqali yuboramiz.</p>
+        </div>
+        <form class="cta-form" id="newsletterForm">
+          <input type="email" id="emailInput" placeholder="Email manzilingiz" required aria-label="Email manzili">
+          <button class="btn btn-primary" type="submit">Obuna bo'lish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark">◈</span><span>O'yinlar <span class="logo-accent">Olami</span></span></a>
+        <p>O'yin sevuvchilar uchun qulash va kashfiyotlar markazi. 3D kutubxona, shaxsiy panel va cheksiz imkoniyatlar.</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>Sayt</h4><a href="#games">O'yinlar</a><a href="#categories">Kategoriyalar</a><a href="#how">Yordam</a></div>
+        <div><h4>Hisob</h4><a href="auth.html">Kirish</a><a href="panel.html">Mening panelim</a><a href="auth.html#register">Ro'yxatdan o'tish</a></div>
+        <div><h4>Ma'lumot</h4><a href="#" data-info="Biz haqimizda">Biz haqimizda</a><a href="#" data-info="Aloqa">Aloqa</a><a href="#" data-info="Shartlar">Foydalanish shartlari</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> O'yinlar Olami. Barcha huquqlar himoyalangan.</span><span>O'zbekiston uchun yasalgan ♥</span></div>
+  </footer>
+
+  <!-- ===== DOWNLOAD MODAL ===== -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">✕</button>
+      <div class="modal-cover" id="modalCover"></div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modalGenre"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal-meta" id="modalMeta"></ul>
+        <div class="modal-actions">
+          <a href="#" class="btn btn-primary" id="downloadLink" download>Yuklab olish ⬇</a>
+          <button class="btn btn-ghost" id="modalFav">♡ Sevimlilarga</button>
+          <button class="btn btn-ghost" id="modalCancel">Bekor qilish</button>
+        </div>
+        <p class="modal-note" id="modalNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="games-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

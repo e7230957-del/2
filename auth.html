@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish / Ro'yxatdan o'tish — O'yinlar Olami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="auth.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg" aria-hidden="true">
+    <span class="orb one"></span>
+    <span class="orb two"></span>
+    <span class="orb three"></span>
+    <span class="orb-grid"></span>
+  </div>
+
+  <header class="auth-header container">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">◈</span>
+      <span>O'yinlar <span class="logo-accent">Olami</span></span>
+    </a>
+    <a href="index.html" class="auth-back">← Saytga qaytish</a>
+  </header>
+
+  <main class="auth-main container">
+    <section class="auth-visual">
+      <span class="badge"><span class="pulse"></span> 24 ta haqiqiy o'yin sizni kutmoqda</span>
+      <h1>O'yin dunyosiga <span class="gradient-text">qaytish</span> vaqti.</h1>
+      <p>Hisobingizga kiring yoki bir daqiqada ro'yxatdan o'ting. Sevimli o'yinlaringiz, yuklab olishlar tarixi va shaxsiy tavsiyalar — bitta neon panelda.</p>
+
+      <div class="auth-art" aria-hidden="true">
+        <div class="auth-float af-1">
+          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900_2x.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span>RDR 2</span>
+        </div>
+        <div class="auth-float af-2">
+          <img src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?imwidth=1280" alt="" loading="lazy" onerror="this.remove()">
+          <span>GTA VI</span>
+        </div>
+        <div class="auth-float af-3">
+          <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900_2x.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span>Cyberpunk</span>
+        </div>
+        <div class="auth-float-glow"></div>
+      </div>
+
+      <ul class="auth-perks">
+        <li><span>✓</span> Sevimlilarni saqlash</li>
+        <li><span>✓</span> Yuklab olishlar tarixi</li>
+        <li><span>✓</span> Shaxsiy tavsiyalar</li>
+        <li><span>✓</span> 3D dashboard</li>
+      </ul>
+    </section>
+
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Kirish yoki ro'yxatdan o'tish">
+          <button type="button" data-tab="login" class="active" role="tab" aria-selected="true">Kirish</button>
+          <button type="button" data-tab="register" role="tab" aria-selected="false">Ro'yxatdan o'tish</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <h2>Xush kelibsiz!</h2>
+          <p>Hisobingizga kirib davom eting.</p>
+
+          <label class="field">
+            <span class="label">Email</span>
+            <input type="email" id="loginEmail" placeholder="siz@example.com" autocomplete="email" required>
+          </label>
+
+          <label class="field">
+            <span class="label">Parol</span>
+            <span class="pass-wrap">
+              <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="eye" data-target="loginPassword" aria-label="Parolni ko'rsatish">👁</button>
+            </span>
+          </label>
+
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Kirish <span>→</span></button>
+          <p class="auth-switch">Hisobingiz yo'qmi? <button type="button" data-tab="register">Ro'yxatdan o'ting</button></p>
+        </form>
+
+        <!-- REGISTER -->
+        <form class="auth-form" id="registerForm" novalidate hidden>
+          <h2>Hisob yarating</h2>
+          <p>Bir daqiqada o'yinlar olamiga qo'shiling.</p>
+
+          <label class="field">
+            <span class="label">Ismingiz</span>
+            <input type="text" id="regName" placeholder="Masalan: Aziz" autocomplete="name" maxlength="40" required>
+          </label>
+
+          <label class="field">
+            <span class="label">Email</span>
+            <input type="email" id="regEmail" placeholder="siz@example.com" autocomplete="email" required>
+          </label>
+
+          <label class="field">
+            <span class="label">Parol</span>
+            <span class="pass-wrap">
+              <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" autocomplete="new-password" required>
+              <button type="button" class="eye" data-target="regPassword" aria-label="Parolni ko'rsatish">👁</button>
+            </span>
+          </label>
+          <div class="strength" id="strength"><i></i><i></i><i></i></div>
+          <span class="strength-text" id="strengthText"></span>
+
+          <label class="field">
+            <span class="label">Parolni tasdiqlang</span>
+            <span class="pass-wrap">
+              <input type="password" id="regConfirm" placeholder="Parolni qayta yozing" autocomplete="new-password" required>
+              <button type="button" class="eye" data-target="regConfirm" aria-label="Parolni ko'rsatish">👁</button>
+            </span>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="regTerms">
+            <span><a href="#" id="termsLink">Foydalanish shartlari</a> va maxfiylik siyosatiga roziman.</span>
+          </label>
+
+          <p class="form-error" id="registerError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish ✨</button>
+          <p class="auth-switch">Hisobingiz bormi? <button type="button" data-tab="login">Kirish</button></p>
+        </form>
+
+        <p class="auth-note">🔒 Demo tizim: hisob ma'lumotlari faqat shu brauzerda saqlanadi.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth-page.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

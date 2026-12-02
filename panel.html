@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening panelim — O'yinlar Olami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="auth.js"></script>
+  <script>
+    if (!getCurrentUser()) window.location.replace('auth.html');
+  </script>
+</head>
+<body class="panel-page">
+  <div class="dash">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dash-side">
+      <a href="index.html" class="logo side-brand">
+        <span class="logo-mark">◈</span>
+        <span>O'yinlar <span class="logo-accent">Olami</span></span>
+      </a>
+
+      <span class="side-label">Menyu</span>
+
+      <nav class="dash-nav" aria-label="Panel bo'limlari">
+        <button type="button" data-panel-tab="overview" class="active">
+          <span class="nav-ico">📊</span> Bosh sahifa
+        </button>
+        <button type="button" data-panel-tab="favorites">
+          <span class="nav-ico">❤️</span> Sevimlilar <span class="nav-badge" id="navFavCount">0</span>
+        </button>
+        <button type="button" data-panel-tab="downloads">
+          <span class="nav-ico">⬇️</span> Yuklab olishlar <span class="nav-badge" id="navDlCount">0</span>
+        </button>
+        <button type="button" data-panel-tab="settings">
+          <span class="nav-ico">⚙️</span> Sozlamalar
+        </button>
+      </nav>
+
+      <div class="side-goal">
+        <div class="goal-ring" id="sideGoalRing" style="--p:0"><b id="sideGoalPercent">0%</b></div>
+        <div class="side-goal-text">
+          <b>Kunlik maqsad</b>
+          <small id="sideGoalText">0 / 3 amal</small>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <div class="side-user">
+          <span class="user-avatar" id="sideAvatar">🎮</span>
+          <div class="side-user-info">
+            <b id="sideName">Foydalanuvchi</b>
+            <small id="sideEmail">email@example.com</small>
+          </div>
+        </div>
+        <button type="button" class="side-logout" id="logoutBtn" title="Chiqish" aria-label="Hisobdan chiqish">⏻</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="dash-main">
+      <header class="dash-top">
+        <div class="dash-title">
+          <small>Shaxsiy panel</small>
+          <b>Bosh sahifa</b>
+        </div>
+
+        <form class="dash-search" id="panelSearchForm" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="panelSearchInput" placeholder="Kutubxonadan o'yin qidirish..." autocomplete="off" aria-label="O'yin qidirish">
+        </form>
+
+        <div class="dash-top-actions">
+          <button type="button" class="icon-ghost" id="notifBtn" title="Bildirishnomalar" aria-label="Bildirishnomalar">
+            🔔<span class="dot"></span>
+          </button>
+          <a href="index.html" class="icon-ghost" title="Bosh sahifa" aria-label="Bosh sahifa">⌂</a>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- ===== OVERVIEW ===== -->
+        <div class="panel-tab" id="tab-overview">
+          <section class="dash-hero">
+            <div class="dash-hero-copy">
+              <span class="eyebrow" id="todayDate">Bugun</span>
+              <h1>Salom, <span id="greetName" class="gradient-text">do'stim</span>! 👋</h1>
+              <p>Bugun qaysi o'yinni o'ynaymiz? Sevimlilaringiz, tarixingiz va sizga mos tavsiyalar shu yerda.</p>
+              <div class="hero-actions">
+                <a href="index.html#games" class="btn btn-primary btn-sm">O'yin topish <span>→</span></a>
+                <button type="button" class="btn btn-ghost btn-sm" data-panel-tab="favorites">Sevimlilarim</button>
+              </div>
+            </div>
+
+            <div class="goal-card">
+              <div class="goal-ring" id="goalRing" style="--p:0"><b id="goalPercent">0%</b></div>
+              <div>
+                <b>Kunlik maqsad</b>
+                <small id="goalText">0 / 3 amal</small>
+              </div>
+            </div>
+
+            <div class="dash-hero-emoji" aria-hidden="true">🎮</div>
+          </section>
+
+          <div class="stat-grid">
+            <div class="stat-card" data-tilt>
+              <span class="stat-ico">❤️</span>
+              <strong id="statFav">0</strong>
+              <small>Sevimli o'yinlar</small>
+              <span class="stat-trend" aria-hidden="true"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:90%"></i></span>
+            </div>
+            <div class="stat-card" data-tilt>
+              <span class="stat-ico">⬇️</span>
+              <strong id="statDl">0</strong>
+              <small>Yuklab olishlar</small>
+              <span class="stat-trend" aria-hidden="true"><i style="height:50%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i></span>
+            </div>
+            <div class="stat-card" data-tilt>
+              <span class="stat-ico">📅</span>
+              <strong id="statDays">1</strong>
+              <small>A'zolik kunlari</small>
+              <span class="stat-trend" aria-hidden="true"><i style="height:25%"></i><i style="height:40%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:70%"></i><i style="height:85%"></i></span>
+            </div>
+            <div class="stat-card" data-tilt>
+              <span class="stat-ico">🎮</span>
+              <strong id="statLib">24</strong>
+              <small>Kutubxonadagi o'yinlar</small>
+              <span class="stat-trend" aria-hidden="true"><i style="height:45%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:100%"></i></span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <section class="panel-card">
+              <div class="panel-section-head">
+                <h2>So'nggi faollik</h2>
+                <button type="button" data-panel-tab="downloads">Barchasi →</button>
+              </div>
+              <div class="history-list" id="recentDownloads"></div>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-section-head">
+                <h2>Didlar xaritasi</h2>
+                <span class="eyebrow" id="tasteHint"></span>
+              </div>
+              <div class="genre-chart" id="genreChart"></div>
+            </section>
+          </div>
+
+          <div class="panel-section-head">
+            <h2>Sizga tavsiya etamiz</h2>
+            <a href="index.html#games">Kutubxona →</a>
+          </div>
+          <div class="mini-game-grid" id="recommendations"></div>
+        </div>
+
+        <!-- ===== FAVORITES ===== -->
+        <div class="panel-tab" id="tab-favorites" hidden>
+          <div class="panel-section-head">
+            <h2>❤️ Sevimli o'yinlar</h2>
+            <span class="eyebrow" id="favoritesCount"></span>
+          </div>
+          <div class="game-list" id="favoritesList"></div>
+          <div class="empty-panel" id="favoritesEmpty" hidden>
+            <span class="big">💔</span>
+            <h3>Hali sevimli o'yin yo'q</h3>
+            <p>Kutubxonada o'yin kartasidagi ♡ belgisini bosib, sevimlilarga qo'shing.</p>
+            <a href="index.html#games" class="btn btn-primary btn-sm" style="margin-top:16px">O'yinlarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- ===== DOWNLOADS ===== -->
+        <div class="panel-tab" id="tab-downloads" hidden>
+          <div class="panel-section-head">
+            <h2>⬇️ Yuklab olishlar tarixi</h2>
+            <button type="button" id="clearDownloadsBtn">Tarixni tozalash</button>
+          </div>
+          <div class="game-list" id="downloadsList"></div>
+          <div class="empty-panel" id="downloadsEmpty" hidden>
+            <span class="big">📭</span>
+            <h3>Tarix bo'sh</h3>
+            <p>Biror o'yinni yuklab olganingizda u shu yerda ko'rinadi.</p>
+            <a href="index.html#games" class="btn btn-primary btn-sm" style="margin-top:16px">O'yin tanlash</a>
+          </div>
+        </div>
+
+        <!-- ===== SETTINGS ===== -->
+        <div class="panel-tab" id="tab-settings" hidden>
+          <div class="panel-section-head">
+            <h2>⚙️ Sozlamalar</h2>
+            <span class="eyebrow" id="sideSince">A'zo</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h2>Profil ma'lumotlari</h2>
+              <p>Ismingiz, avataringiz va qisqa tavsifni o'zgartiring.</p>
+
+              <div class="avatar-picker" id="avatarPicker" aria-label="Avatar tanlash"></div>
+
+              <form id="profileForm" novalidate>
+                <div class="form-grid">
+                  <label>Ism
+                    <input type="text" id="profileName" maxlength="40" required>
+                  </label>
+                  <label>Email
+                    <input type="email" id="profileEmail" disabled>
+                  </label>
+                  <label class="full">Bio
+                    <textarea id="profileBio" rows="3" maxlength="160" placeholder="O'zingiz haqingizda qisqacha..."></textarea>
+                  </label>
+                </div>
+                <p class="form-error" id="profileMsg" style="margin-top:12px"></p>
+                <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
+              </form>
+            </div>
+
+            <div class="settings-card">
+              <h2>Parolni o'zgartirish</h2>
+              <p>Xavfsizlik uchun vaqti-vaqti bilan parolni yangilab turing.</p>
+              <form id="passwordForm" novalidate>
+                <div class="form-grid">
+                  <label class="full">Hozirgi parol
+                    <input type="password" id="currentPassword" autocomplete="current-password" required>
+                  </label>
+                  <label>Yangi parol
+                    <input type="password" id="newPassword" autocomplete="new-password" required>
+                  </label>
+                  <label>Yangi parolni tasdiqlang
+                    <input type="password" id="confirmPassword" autocomplete="new-password" required>
+                  </label>
+                </div>
+                <p class="form-error" id="passwordMsg" style="margin-top:12px"></p>
+                <button type="submit" class="btn btn-primary btn-sm">Parolni yangilash</button>
+              </form>
+            </div>
+
+            <div class="settings-card danger">
+              <h2>Hisobni o'chirish</h2>
+              <p>Bu amalni ortga qaytarib bo'lmaydi. Barcha sevimlilar va tarix o'chib ketadi.</p>
+              <button type="button" class="btn btn-danger btn-sm" id="deleteAccountBtn">Hisobni o'chirish</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="games-data.js"></script>
+  <script src="panel.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
